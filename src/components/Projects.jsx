@@ -4,7 +4,10 @@ import { ArrowUpRight, ForkIcon, GithubIcon, StarIcon } from "./Icons";
 import SectionHeader from "./SectionHeader";
 
 function ProjectCard({ project, index }) {
-  const url = `https://github.com/${profile.github}/${project.repo}`;
+  const isRepo = Boolean(project.repo);
+  const url = isRepo
+    ? `https://github.com/${profile.github}/${project.repo}`
+    : project.url;
   const data = useGithub().repos[project.repo];
 
   return (
@@ -13,20 +16,34 @@ function ProjectCard({ project, index }) {
       data-reveal
       style={{ "--delay": `${index * 80}ms` }}
     >
-      <a href={url} target="_blank" rel="noreferrer" className="project__media" tabIndex={-1} aria-hidden="true">
+      <a
+        href={url}
+        target="_blank"
+        rel="noreferrer"
+        className="project__media"
+        tabIndex={-1}
+        aria-hidden="true"
+      >
         <img src={project.image} alt="" loading="lazy" />
       </a>
       <div className="project__body">
         <div className="project__top">
-          {project.featured && <span className="tag tag--accent">Destaque</span>}
-          <div className="project__stats mono">
-            <span title="Estrelas">
-              <StarIcon width={14} height={14} className="star-icon" /> {data?.stars ?? "—"}
-            </span>
-            <span title="Forks">
-              <ForkIcon width={14} height={14} /> {data?.forks ?? "—"}
-            </span>
-          </div>
+          {project.featured && (
+            <span className="tag tag--accent">Destaque</span>
+          )}
+          {isRepo ? (
+            <div className="project__stats mono">
+              <span title="Estrelas">
+                <StarIcon width={14} height={14} className="star-icon" />{" "}
+                {data?.stars ?? "—"}
+              </span>
+              <span title="Forks">
+                <ForkIcon width={14} height={14} /> {data?.forks ?? "—"}
+              </span>
+            </div>
+          ) : (
+            <span className="tag">No ar</span>
+          )}
         </div>
         <h3>
           <a href={url} target="_blank" rel="noreferrer">
@@ -42,7 +59,14 @@ function ProjectCard({ project, index }) {
           ))}
         </ul>
         <a href={url} target="_blank" rel="noreferrer" className="link-arrow">
-          <GithubIcon width={15} height={15} /> Ver código <ArrowUpRight width={14} height={14} />
+          {isRepo ? (
+            <>
+              <GithubIcon width={15} height={15} /> Ver código
+            </>
+          ) : (
+            "Visitar site"
+          )}{" "}
+          <ArrowUpRight width={14} height={14} />
         </a>
       </div>
     </article>
@@ -61,11 +85,16 @@ export default function Projects() {
         />
         <div className="projects">
           {projects.map((p, i) => (
-            <ProjectCard key={p.repo} project={p} index={i} />
+            <ProjectCard key={p.repo ?? p.url} project={p} index={i} />
           ))}
         </div>
         <div className="center" data-reveal>
-          <a href={`${profile.links.github}?tab=repositories`} target="_blank" rel="noreferrer" className="btn btn--ghost">
+          <a
+            href={`${profile.links.github}?tab=repositories`}
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn--ghost"
+          >
             Ver todos os repositórios <ArrowUpRight width={16} height={16} />
           </a>
         </div>

@@ -4,9 +4,10 @@ import PullShark from "../img/Achievements Github/pull-shark.png";
 import QuickDraw from "../img/Achievements Github/quickdraw.png";
 import Yolo from "../img/Achievements Github/yolo.png";
 import StarStruck from "../img/Achievements Github/StarStruck.png";
-import ImgCalisthenic from "../img/projects/solo leveling.jpg";
-import ImgChatManager from "../img/projects/minecraft.jpeg";
-import ImgAmxx from "../img/projects/cs.jpg";
+import ImgNeura from "../img/projects/Neura Project CS2.png";
+import ImgCalisthenic from "../img/projects/Calisthenic Leveling.png";
+import ImgChatManager from "../img/projects/ChatManager.png";
+import ImgAmxx from "../img/projects/AMXX CS 1.6.png";
 
 const devicon = (name, variant = "original") =>
   `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${name}/${name}-${variant}.svg`;
@@ -77,6 +78,16 @@ export const skillGroups = [
 ];
 
 export const projects = [
+  {
+    // Sem repositório público: o card aponta para o site e não mostra estrelas/forks.
+    url: "https://neuraproject.com.br/",
+    title: "Neura Project",
+    featured: true,
+    image: ImgNeura,
+    description:
+      "Comunidade e plataforma para jogadores de Counter-Strike evoluírem juntos: launcher gratuito para CS 1.6 com atualizações automáticas, amigos integrados ao Discord, chat global, servidores ao vivo e loja de perfil, além de ferramenta de Pick & Ban para CS2.",
+    tech: ["Site", "Launcher", "Discord", "CS 1.6", "CS2"],
+  },
   {
     repo: "calisthenic-leveling",
     title: "Calisthenic Leveling",
