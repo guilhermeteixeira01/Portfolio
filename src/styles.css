@@ -1758,3 +1758,127 @@ body {
     text-align: center;
   }
 }
+
+/* ============ Desintegração no scroll (hero) ============ */
+/* Desktop: o hero inteiro fica preso na tela enquanto o vídeo (em frames) avança com o
+   scroll; depois a página segue. A altura do .hero-pin define a velocidade: maior = mais lento.
+   O fundo do hero é preto puro, igual ao do vídeo, e desce em degradê até a cor da página. */
+.hero-pin {
+  height: 400vh;
+  --hero-page-bg: #09090b;
+}
+.hero-pin > .hero {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  background: linear-gradient(to bottom, #000 78%, var(--hero-page-bg));
+}
+.hero-pin .hero__grid {
+  z-index: 1;
+}
+/* no desktop o palco não ocupa espaço: o vídeo fica posicionado em relação ao hero */
+.hero__stage {
+  display: contents;
+}
+/* painel do vídeo: fica acima do grid e da aurora do fundo, abaixo do texto */
+.hero__visual {
+  position: absolute;
+  /* começa abaixo da navbar para a cabeça não encostar nela */
+  top: var(--nav-h);
+  right: 0;
+  bottom: 0;
+  width: min(70vw, 1180px);
+  pointer-events: none;
+  animation: heroVisualIn 1.6s 0.15s ease both;
+}
+.hero__visual-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* bordas esmaecidas: some devagar à esquerda (lado do texto) e em cima/embaixo */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 40%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 16%, #000 80%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, #000 40%, #000 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 16%, #000 80%, transparent 100%);
+  mask-composite: intersect;
+}
+@keyframes heroVisualIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* tema claro: o hero continua escuro (cinematográfico) e só a transição
+   de baixo vai para a cor clara da página */
+:root[data-theme="light"] .hero-pin {
+  --hero-page-bg: #fafafa;
+  --bg: #09090b;
+  --bg-elev: #111113;
+  --surface: #131316;
+  --surface-2: #1a1a1f;
+  --border: #26262c;
+  --border-strong: #34343c;
+  --text: #ededef;
+  --text-muted: #9b9ba4;
+  --accent: #7c8cff;
+  --accent-strong: #97a3ff;
+  --accent-soft: rgba(124, 140, 255, 0.12);
+  --glow: rgba(124, 140, 255, 0.18);
+  color-scheme: dark;
+  color: var(--text);
+}
+/* Celular: o texto vem primeiro; depois o vídeo ocupa a tela toda (abaixo da navbar)
+   e fica preso enquanto o usuário rola o .hero__stage. A altura do palco define a velocidade. */
+@media (max-width: 900px) {
+  .hero-pin {
+    height: auto;
+  }
+  .hero-pin > .hero {
+    position: relative;
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 0;
+    /* clip em vez de hidden: hidden quebraria o sticky do vídeo */
+    overflow: clip;
+    background: linear-gradient(to bottom, #000 92%, var(--hero-page-bg));
+  }
+  .hero__stage {
+    display: block;
+    position: relative;
+    height: 320svh;
+    margin-top: 8px;
+  }
+  .hero__visual {
+    position: sticky;
+    top: var(--nav-h);
+    bottom: auto;
+    width: 100%;
+    height: calc(100svh - var(--nav-h));
+  }
+  .hero__visual-canvas {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 85%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 85%, transparent 100%);
+  }
+  .hero-pin .scroll-cue {
+    display: none;
+  }
+}
+
+/* ============ Rastro do mouse ============ */
+.cursor-dust {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+@media (pointer: coarse) {
+  .cursor-dust {
+    display: none;
+  }
+}
