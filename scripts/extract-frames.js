@@ -12,8 +12,8 @@
 // Usa o ffmpeg do pacote ffmpeg-static (npm i -D ffmpeg-static) ou o ffmpeg do PATH.
 //
 // Comandos usados no site:
-//   npm run frames -- src/img/desintegrado1080p.mp4 --out lg --interp 48 --crop 1440:1080:300:0 --width 1280 --quality 76
-//   npm run frames -- src/img/desintegrado1080p.mp4 --out sm --fps 24 --crop 900:1080:560:0 --width 720 --quality 74
+//   npm run frames -- src/img/fixframes.mp4 --out lg --interp 48 --crop 1440:1080:240:0 --width 1280 --quality 76
+//   npm run frames -- src/img/fixframes.mp4 --out sm --interp 48 --crop 900:1080:500:0 --width 720 --quality 74
 const fs = require("fs");
 const path = require("path");
 const { spawnSync } = require("child_process");

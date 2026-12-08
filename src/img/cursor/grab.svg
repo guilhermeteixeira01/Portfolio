@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.1" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M9 7 L6 7 L6 25 L9 25 M23 7 L26 7 L26 25 L23 25" fill="none" stroke="#0b0d1a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.9"/>
+  <path d="M9 7 L6 7 L6 25 L9 25 M23 7 L26 7 L26 25 L23 25" fill="none" stroke="#a9b6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M12 16 L20 16 M16 12 L16 20" fill="none" stroke="#0b0d1a" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.9"/>
+  <path d="M12 16 L20 16 M16 12 L16 20" fill="none" stroke="#7c8cff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  <circle cx="16" cy="16" r="1.2" fill="#eef2ff"/>
+</svg>

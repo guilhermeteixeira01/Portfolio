@@ -6,9 +6,12 @@ import { useEffect, useRef, useState } from "react";
 const BASE = `${process.env.PUBLIC_URL}/disintegrate`;
 const MOBILE = "(max-width: 900px)";
 // posição horizontal (0–1) do rosto em cada conjunto de frames, usada como centro do recorte
-const FOCUS_X = { lg: 0.42, sm: 0.38 };
+const FOCUS_X = { lg: 0.46, sm: 0.44 };
 // quanto do caminho até o scroll a animação anda por frame da tela (menor = mais suave)
 const EASE = 0.12;
+// o vídeo termina com a desintegração ainda no meio: a partir desse ponto do progresso
+// o canvas some em fade, para o hero acabar em preto antes da próxima seção
+const FADE_START = 0.9;
 
 // 0 → 1 conforme o usuário rola.
 // Desktop: o hero inteiro fica preso (.hero-pin > .hero sticky) e o progresso acompanha o pin.
@@ -108,6 +111,9 @@ export default function Disintegrate({ alt }) {
       paint(base, w, h, 1);
       if (t > 0.01 && loaded(i + 1)) paint(frames[i + 1], w, h, t);
       ctx.globalAlpha = 1;
+      const progress = p / Math.max(1, source.count - 1);
+      const fade = Math.min(1, Math.max(0, (progress - FADE_START) / (1 - FADE_START)));
+      canvas.style.opacity = String(1 - fade * fade * (3 - 2 * fade)); // smoothstep
       shown = p;
     };
 

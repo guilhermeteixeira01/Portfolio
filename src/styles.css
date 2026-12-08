@@ -100,9 +100,16 @@ img {
   display: block;
 }
 
+/* seleção de texto no mesmo estilo do cursor: índigo translúcido com brilho */
 ::selection {
-  background: var(--accent);
+  background: rgba(124, 140, 255, 0.35);
   color: #fff;
+  text-shadow: 0 0 8px rgba(124, 140, 255, 0.9);
+}
+:root[data-theme="light"] ::selection {
+  background: rgba(79, 94, 232, 0.22);
+  color: #1e2470;
+  text-shadow: none;
 }
 
 :focus-visible {
@@ -1880,5 +1887,113 @@ body {
 @media (pointer: coarse) {
   .cursor-dust {
     display: none;
+  }
+}
+
+/* ============ Cursor futurista ============ */
+/* Conjunto completo no mesmo visual (gerado por scripts/make-cursors.js em src/img/cursor).
+   Os dois números depois de cada url são o ponto exato do clique (hotspot); se o navegador
+   não carregar o SVG, usa o cursor padrão equivalente. */
+@media (pointer: fine) {
+  html {
+    cursor: url("./img/cursor/arrow.svg") 4 3, auto;
+  }
+  /* texto selecionável: I-beam */
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  li,
+  dt,
+  dd,
+  blockquote,
+  figcaption,
+  pre,
+  code,
+  input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  [contenteditable="true"] {
+    cursor: url("./img/cursor/text.svg") 16 16, text;
+  }
+  /* links, botões e controles clicáveis */
+  a,
+  button,
+  [role="button"],
+  [role="tab"],
+  [role="link"],
+  label[for],
+  select,
+  summary,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  input[type="checkbox"],
+  input[type="radio"],
+  .icon-btn {
+    cursor: url("./img/cursor/pointer.svg") 13 2, pointer;
+  }
+  /* o que está dentro de um link/botão segue o cursor dele (ex.: um <span> no botão) */
+  a *,
+  button *,
+  [role="button"] *,
+  summary * {
+    cursor: inherit;
+  }
+  /* desabilitado */
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: url("./img/cursor/not-allowed.svg") 4 3, not-allowed;
+  }
+  /* dica ao passar o mouse */
+  abbr[title],
+  [data-tooltip] {
+    cursor: url("./img/cursor/help.svg") 4 3, help;
+  }
+  /* carregando */
+  [aria-busy="true"] {
+    cursor: url("./img/cursor/progress.svg") 4 3, progress;
+  }
+  input[type="range"],
+  [draggable="true"] {
+    cursor: url("./img/cursor/grab.svg") 16 16, grab;
+  }
+  input[type="range"]:active,
+  [draggable="true"]:active {
+    cursor: url("./img/cursor/grabbing.svg") 16 16, grabbing;
+  }
+  /* utilitários para usar em qualquer elemento */
+  .cursor-wait {
+    cursor: url("./img/cursor/wait.svg") 16 16, wait;
+  }
+  .cursor-progress {
+    cursor: url("./img/cursor/progress.svg") 4 3, progress;
+  }
+  .cursor-grab {
+    cursor: url("./img/cursor/grab.svg") 16 16, grab;
+  }
+  .cursor-grab:active,
+  .cursor-grabbing {
+    cursor: url("./img/cursor/grabbing.svg") 16 16, grabbing;
+  }
+  .cursor-move {
+    cursor: url("./img/cursor/move.svg") 16 16, move;
+  }
+  .cursor-crosshair {
+    cursor: url("./img/cursor/crosshair.svg") 16 16, crosshair;
+  }
+  .cursor-ew-resize {
+    cursor: url("./img/cursor/ew-resize.svg") 16 16, ew-resize;
+  }
+  .cursor-ns-resize {
+    cursor: url("./img/cursor/ns-resize.svg") 16 16, ns-resize;
+  }
+  .cursor-help {
+    cursor: url("./img/cursor/help.svg") 4 3, help;
+  }
+  .cursor-not-allowed {
+    cursor: url("./img/cursor/not-allowed.svg") 4 3, not-allowed;
   }
 }
