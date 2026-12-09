@@ -2,6 +2,14 @@
 // Roda automaticamente antes do build (script "prebuild"). O site usa esse retrato
 // quando a API do GitHub estiver indisponível ou com o limite de requisições estourado.
 // Opcional: defina GITHUB_TOKEN para ter um limite maior de requisições.
+// Só atualiza o arquivo no CI (GitHub Actions define CI=true), que gera um retrato novo a cada
+// deploy. No build local ele fica como está, para não aparecer modificado no git toda vez.
+// Para atualizar localmente mesmo assim: node scripts/github-snapshot.js --force
+if (!process.env.CI && !process.argv.includes("--force")) {
+  console.log("Retrato do GitHub mantido (só atualiza no CI ou com --force).");
+  process.exit(0);
+}
+
 const fs = require("fs");
 const path = require("path");
 

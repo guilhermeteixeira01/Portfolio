@@ -1,14 +1,58 @@
 {
-  "generatedAt": "2026-09-29T00:00:00.000Z",
+  "generatedAt": "2026-12-09T01:29:55.549Z",
   "user": {
-    "public_repos": 10,
-    "followers": 9,
+    "public_repos": 12,
+    "followers": 13,
     "since": 2025
   },
   "repos": {
-    "Portfolio": { "stars": 41, "forks": 0 },
-    "calisthenic-leveling": { "stars": 18, "forks": 1 },
-    "ChatManager-MC": { "stars": 0, "forks": 0 },
-    "Amxx-zp": { "stars": 0, "forks": 0 }
+    "AimAssist": {
+      "stars": 0,
+      "forks": 0
+    },
+    "Amxx-zp": {
+      "stars": 0,
+      "forks": 0
+    },
+    "calisthenic-leveling": {
+      "stars": 18,
+      "forks": 1
+    },
+    "ChatManager-MC": {
+      "stars": 0,
+      "forks": 0
+    },
+    "guilhermeteixeira01": {
+      "stars": 0,
+      "forks": 0
+    },
+    "happybirthdaylorrane": {
+      "stars": 0,
+      "forks": 0
+    },
+    "Mimo-Arte": {
+      "stars": 1,
+      "forks": 0
+    },
+    "My-Account": {
+      "stars": 0,
+      "forks": 0
+    },
+    "NeuraBoost-releases": {
+      "stars": 1,
+      "forks": 0
+    },
+    "NeuraBotSite": {
+      "stars": 1,
+      "forks": 0
+    },
+    "Portfolio": {
+      "stars": 84,
+      "forks": 0
+    },
+    "Transcripts": {
+      "stars": 1,
+      "forks": 0
+    }
   }
 }
