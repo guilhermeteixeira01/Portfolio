@@ -5,11 +5,9 @@ import { useEffect, useRef } from "react";
 // piscam e somem. Só em dispositivos com mouse (pointer: fine); no celular não renderiza nada.
 const GLYPHS = ["0", "0", "0", "1", "1", "1", "/", ";", ":"];
 const MAX = 260;
-// cores por tema: no escuro, como no vídeo (núcleo claro + brilho azul); no claro, índigo sem brilho
-const THEME = {
-  dark: { core: ["#eef2ff", "#dbe4ff", "#c7d4ff"], glow: "rgba(110, 140, 255, 0.9)", blur: 8 },
-  light: { core: ["#4f5ee8", "#3c4ad6", "#6d7cff"], glow: "transparent", blur: 0 },
-};
+// núcleo claro + brilho azul, como os dígitos do vídeo
+const CORE = ["#eef2ff", "#dbe4ff", "#c7d4ff"];
+const GLOW = "rgba(110, 140, 255, 0.9)";
 
 export default function CursorDust() {
   const canvasRef = useRef(null);
@@ -51,13 +49,12 @@ export default function CursorDust() {
     const tick = (now) => {
       const dt = Math.min(0.05, (now - prev) / 1000 || 0.016);
       prev = now;
-      const theme = THEME[document.documentElement.dataset.theme === "light" ? "light" : "dark"];
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.shadowColor = theme.glow;
-      ctx.shadowBlur = theme.blur;
+      ctx.shadowColor = GLOW;
+      ctx.shadowBlur = 8;
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.age += dt;
@@ -72,7 +69,7 @@ export default function CursorDust() {
         // entra rápido, pisca de leve e some devagar
         const fadeIn = Math.min(1, p.age / 0.08);
         ctx.globalAlpha = fadeIn * k * (0.7 + 0.3 * Math.sin(p.flicker + p.age * 20));
-        ctx.fillStyle = theme.core[p.shade];
+        ctx.fillStyle = CORE[p.shade];
         if (p.glyph) {
           ctx.font = `700 ${p.size}px "JetBrains Mono", ui-monospace, monospace`;
           ctx.fillText(p.glyph, p.x, p.y);

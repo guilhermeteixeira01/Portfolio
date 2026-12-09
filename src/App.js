@@ -9,23 +9,21 @@ import Marquee from "./components/Marquee";
 import CursorDust from "./components/CursorDust";
 import { useReveal } from "./hooks/useReveal";
 import { useSpotlight } from "./hooks/useSpotlight";
-import { useTheme } from "./hooks/useTheme";
 
 export default function App() {
-  const [theme, toggleTheme] = useTheme();
   useReveal();
   useSpotlight();
 
   return (
     <>
       <CursorDust />
-      <Navbar theme={theme} onToggleTheme={toggleTheme} />
+      <Navbar />
       <main>
         <Hero />
         <Marquee />
         <About />
         <Projects />
-        <Education theme={theme} />
+        <Education />
         <Contact />
       </main>
     </>

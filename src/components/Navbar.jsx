@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { profile } from "../data/profile";
+import guilhermeLogo from "../img/guilherme-logo.png";
 import { useGithub } from "../hooks/useGithub";
-import { CloseIcon, GithubIcon, MenuIcon, MoonIcon, StarIcon, SunIcon } from "./Icons";
+import { CloseIcon, GithubIcon, MenuIcon, StarIcon } from "./Icons";
 
 const links = [
   { href: "#sobre", label: "Sobre" },
@@ -11,7 +12,7 @@ const links = [
   { href: "#contato", label: "Contato" },
 ];
 
-export default function Navbar({ theme, onToggleTheme }) {
+export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
@@ -51,9 +52,7 @@ export default function Navbar({ theme, onToggleTheme }) {
     <header className={`nav ${scrolled ? "nav--scrolled" : ""} ${open ? "nav--open" : ""}`}>
       <div className="container nav__inner">
         <a href="#inicio" className="nav__logo" onClick={() => setOpen(false)} aria-label={`${profile.name} — início`}>
-          <span className="nav__logo-bracket">&lt;</span>
-          {profile.name.split(" ")[0]}
-          <span className="nav__logo-bracket"> /&gt;</span>
+          <img src={guilhermeLogo} alt="" width={132} height={18} />
         </a>
 
         <nav className={`nav__links ${open ? "is-open" : ""}`} aria-label="Principal">
@@ -82,13 +81,6 @@ export default function Navbar({ theme, onToggleTheme }) {
             <StarIcon width={13} height={13} />
             <span>{repo?.stars ?? "—"}</span>
           </a>
-          <button
-            className="icon-btn"
-            onClick={onToggleTheme}
-            aria-label={theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"}
-          >
-            {theme === "dark" ? <SunIcon /> : <MoonIcon />}
-          </button>
           <button
             className="icon-btn nav__toggle"
             onClick={() => setOpen((o) => !o)}

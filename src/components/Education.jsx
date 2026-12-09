@@ -5,7 +5,7 @@ import SectionHeader from "./SectionHeader";
 const graph = (variant) =>
   `https://raw.githubusercontent.com/${profile.github}/${profile.github}/output/pacman-contribution-graph${variant}.svg`;
 
-export default function Education({ theme }) {
+export default function Education() {
   return (
     <section id="formacao" className="section">
       <div className="container">
@@ -65,7 +65,7 @@ export default function Education({ theme }) {
               })}
             </ul>
             <a href={profile.links.github} target="_blank" rel="noreferrer" className="github-card__graph">
-              <img src={graph(theme === "dark" ? "-dark" : "")} alt="Gráfico de contribuições no GitHub" loading="lazy" />
+              <img src={graph("-dark")} alt="Gráfico de contribuições no GitHub" loading="lazy" />
             </a>
           </div>
         </div>

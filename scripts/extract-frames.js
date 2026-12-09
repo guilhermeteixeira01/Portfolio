@@ -7,13 +7,15 @@
 //   --width 1280        largura final (lanczos)
 //   --quality 76        qualidade do webp (0–100)
 //   --sharpen           unsharp leve depois do resize
+//   --black 0.04        leva ao preto puro tudo abaixo desse nível (0–1): tira o "quadrado" que o
+//                       preto acinzentado/ruidoso do vídeo forma contra o fundo #000 do site
 // No lugar do vídeo pode vir uma pasta de PNGs 0001.png, 0002.png… (ex.: saída de um upscaler);
 // aí --fps é a taxa desses frames e nenhum frame é descartado.
 // Usa o ffmpeg do pacote ffmpeg-static (npm i -D ffmpeg-static) ou o ffmpeg do PATH.
 //
 // Comandos usados no site:
-//   npm run frames -- src/img/fixframes.mp4 --out lg --interp 48 --crop 1440:1080:240:0 --width 1280 --quality 76
-//   npm run frames -- src/img/fixframes.mp4 --out sm --interp 48 --crop 900:1080:500:0 --width 720 --quality 74
+//   npm run frames -- src/img/Ioperador.mp4 --out lg --interp 48 --crop 1440:1080:240:0 --width 1280 --quality 76 --black 0.04
+//   npm run frames -- src/img/Ioperador.mp4 --out sm --fps 24 --crop 900:1080:500:0 --width 600 --quality 62 --black 0.04
 const fs = require("fs");
 const path = require("path");
 const { spawnSync } = require("child_process");
@@ -44,6 +46,7 @@ const crop = opt("crop", null);
 const width = Number(opt("width", 1280));
 const quality = opt("quality", "76");
 const sharpen = args.includes("--sharpen");
+const black = opt("black", null);
 const format = "webp";
 const outDir = path.join(__dirname, "..", "public", "disintegrate", out);
 
@@ -56,6 +59,7 @@ const filters = [
   !fromDir && !interp && `fps=${fps}`,
   crop && `crop=${crop}`,
   interp && `minterpolate=fps=${interp}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1`,
+  black && `format=gbrp,colorlevels=rimin=${black}:gimin=${black}:bimin=${black}`,
   `scale=${width}:-2:flags=lanczos`,
   sharpen && "unsharp=5:5:0.6:5:5:0",
 ].filter(Boolean);

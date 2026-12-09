@@ -30,28 +30,6 @@
   color-scheme: dark;
 }
 
-:root[data-theme="light"] {
-  --bg: #fafafa;
-  --bg-elev: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #f4f4f5;
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
-  --text: #18181b;
-  --text-muted: #5f5f6b;
-  --accent: #4f5ee8;
-  --accent-strong: #3c4ad6;
-  --accent-soft: rgba(79, 94, 232, 0.1);
-  --success: #16a36a;
-  --glow: rgba(79, 94, 232, 0.12);
-  --scroll-thumb: #c9c9d1;
-  --spot: rgba(79, 94, 232, 0.06);
-  --aurora-1: rgba(79, 94, 232, 0.16);
-  --aurora-2: rgba(168, 85, 247, 0.1);
-  --aurora-3: rgba(34, 211, 238, 0.1);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 16px 32px -24px rgba(0, 0, 0, 0.18);
-  color-scheme: light;
-}
 
 /* ============ Base ============ */
 *,
@@ -105,11 +83,6 @@ img {
   background: rgba(124, 140, 255, 0.35);
   color: #fff;
   text-shadow: 0 0 8px rgba(124, 140, 255, 0.9);
-}
-:root[data-theme="light"] ::selection {
-  background: rgba(79, 94, 232, 0.22);
-  color: #1e2470;
-  text-shadow: none;
 }
 
 :focus-visible {
@@ -400,19 +373,10 @@ html {
 .nav__logo {
   display: flex;
   align-items: center;
-  font-family: var(--font-mono);
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  white-space: pre;
+  flex-shrink: 0;
 }
-.nav__logo-bracket {
-  color: var(--accent-strong);
-  font-weight: 500;
-  transition: color 0.2s;
-}
-.nav__logo:hover .nav__logo-bracket {
-  color: var(--text);
+.nav__logo img {
+  object-fit: contain;
 }
 .nav__links {
   display: flex;
@@ -736,7 +700,7 @@ html {
   height: 24px;
   object-fit: contain;
 }
-:root:not([data-theme="light"]) .invert-dark {
+.invert-dark {
   filter: invert(1);
 }
 
@@ -818,41 +782,12 @@ html {
   color: var(--accent-strong);
 }
 
-.project--featured {
-  grid-column: 1 / -1;
-  flex-direction: row;
-}
-.project--featured .project__media {
-  flex: 1.15;
-  aspect-ratio: auto;
-  min-height: 320px;
-  border-bottom: none;
-  border-right: 1px solid var(--border);
-}
-.project--featured .project__body {
-  flex: 1;
-  padding: 32px;
-  justify-content: center;
-}
-.project--featured h3 {
-  font-size: 1.7rem;
-}
+/* Todos os projetos ocupam uma célula da grade 2x2 (os "featured" só ganham o selo
+   Destaque). Novos projetos em src/data/profile.js entram sozinhos na próxima célula. */
 
 @media (max-width: 860px) {
   .projects {
     grid-template-columns: 1fr;
-  }
-  .project--featured {
-    flex-direction: column;
-  }
-  .project--featured .project__media {
-    aspect-ratio: 16 / 9;
-    min-height: 0;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-  .project--featured .project__body {
-    padding: 22px 24px 24px;
   }
 }
 
@@ -1321,15 +1256,6 @@ body {
 .tok-str {
   color: #c3e88d;
 }
-:root[data-theme="light"] .tok-key {
-  color: #8839ef;
-}
-:root[data-theme="light"] .tok-prop {
-  color: #1e66f5;
-}
-:root[data-theme="light"] .tok-str {
-  color: #40a02b;
-}
 
 /* ---------- Avatar com anel girando ---------- */
 .profile-card__avatar-ring {
@@ -1603,6 +1529,12 @@ body {
     transform: none;
     filter: none;
   }
+  /* exceção: o carrossel de tecnologias continua andando (movimento lento e contínuo,
+     e parado ele ficaria cortado no meio de um item) */
+  .marquee__track {
+    animation-duration: 32s !important;
+    animation-iteration-count: infinite !important;
+  }
 }
 
 /* =====================================================
@@ -1783,6 +1715,16 @@ body {
 .hero-pin .hero__grid {
   z-index: 1;
 }
+/* o grid de linhas do fundo some antes de chegar no vídeo: senão ele aparece nas bordas
+   esmaecidas do vídeo e desenha um "quadrado" em volta dele */
+.hero-pin > .hero::before {
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%),
+    linear-gradient(to right, #000 25%, transparent 50%);
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%),
+    linear-gradient(to right, #000 25%, transparent 50%);
+  mask-composite: intersect;
+}
 /* no desktop o palco não ocupa espaço: o vídeo fica posicionado em relação ao hero */
 .hero__stage {
   display: contents;
@@ -1818,25 +1760,6 @@ body {
     opacity: 1;
   }
 }
-/* tema claro: o hero continua escuro (cinematográfico) e só a transição
-   de baixo vai para a cor clara da página */
-:root[data-theme="light"] .hero-pin {
-  --hero-page-bg: #fafafa;
-  --bg: #09090b;
-  --bg-elev: #111113;
-  --surface: #131316;
-  --surface-2: #1a1a1f;
-  --border: #26262c;
-  --border-strong: #34343c;
-  --text: #ededef;
-  --text-muted: #9b9ba4;
-  --accent: #7c8cff;
-  --accent-strong: #97a3ff;
-  --accent-soft: rgba(124, 140, 255, 0.12);
-  --glow: rgba(124, 140, 255, 0.18);
-  color-scheme: dark;
-  color: var(--text);
-}
 /* Celular: o texto vem primeiro; depois o vídeo ocupa a tela toda (abaixo da navbar)
    e fica preso enquanto o usuário rola o .hero__stage. A altura do palco define a velocidade. */
 @media (max-width: 900px) {
@@ -1852,6 +1775,13 @@ body {
     /* clip em vez de hidden: hidden quebraria o sticky do vídeo */
     overflow: clip;
     background: linear-gradient(to bottom, #000 92%, var(--hero-page-bg));
+  }
+  /* no celular o grid fica só atrás do texto, não desce até o vídeo */
+  .hero-pin > .hero::before {
+    bottom: auto;
+    height: 100svh;
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 35%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 35%, #000 30%, transparent 75%);
   }
   .hero__stage {
     display: block;
